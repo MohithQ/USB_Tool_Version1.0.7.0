@@ -1,0 +1,315 @@
+﻿using Device_Config_Tool.Login;
+using Device_Config_Tool.Models;
+using Device_Config_Tool.Service;
+
+namespace Device_Config_Tool.Config
+{
+    public partial class DeviceInfocontrol : UserControl
+    {
+        public DeviceInfocontrol()
+        {
+            InitializeComponent();
+            InitializeDropdowns();
+            WireTextBoxEvents();
+        }
+
+        private void DeviceInfocontrol_Load(object sender, EventArgs e)
+        {
+            if (CurrentUser.Username == "User")
+            {
+                SetAllFieldsReadOnly();
+            }
+        }
+
+        #region Permission Logic
+
+        private void ApplyFieldPermissions()
+        {
+            var config = USB_communication.signalConfiguration;
+            if (config == null) return;
+
+            if (CurrentUser.Username == "User")
+            {
+                SetAllFieldsReadOnly();
+                return;
+            }
+
+            string deviceId = config.DevID ?? config.DeviceID ?? "";
+
+            SetAllFieldsReadOnly();
+
+            switch (deviceId)
+            {
+                case "mDaq2_1":
+                    SetAllFieldsEditable();
+                    combo_TestIdType.Enabled = true;
+                    chk_Calibration.Enabled = true;
+                    chk_ReportToPendrive.Enabled = true;
+                    break;
+
+                    
+                case "ET3300":
+                    SetAllFieldsEditable();
+                    combo_TestIdType.Enabled = false;
+                    chk_Calibration.Enabled = false;
+                    chk_ReportToPendrive.Enabled = false;
+                    break;
+
+
+                case "ELP_SEL_004":
+                    SetAllFieldsEditable();
+                    edit_TestId.ReadOnly = true; 
+                    combo_TestIdType.Enabled = true;
+                    chk_Calibration.Enabled = true;
+                    chk_ReportToPendrive.Enabled = true;
+                    break;
+
+                case "IRD001": 
+                    SetAllFieldsReadOnly();
+                    break;
+
+                case "EG6270_2435_001":
+                    SetAllFieldsEditable();
+                    edit_TestId.ReadOnly = false;
+                    combo_TestIdType.Enabled = false;
+                    chk_Calibration.Enabled = false;
+                    chk_ReportToPendrive.Enabled = false;
+                    break;
+
+                case "IR010": 
+                    SetField(edit_TestId, false);
+                    break;
+            }
+
+            ApplyTestIdMode(config.TestIdType);
+        }
+
+        private void SetField(TextBox textBox, bool readOnly)
+        {
+            textBox.ReadOnly = readOnly;
+            textBox.BackColor = readOnly
+                ? SystemColors.Control
+                : SystemColors.Window;
+        }
+
+        private void SetAllFieldsReadOnly()
+        {
+            foreach (var textbox in GetAllTextBoxes())
+            {
+                SetField(textbox, true);
+            }
+
+            combo_TestIdType.Enabled = false;
+            chk_Calibration.Enabled = false;
+            chk_ReportToPendrive.Enabled = false;
+        }
+
+
+        private void SetAllFieldsEditable()
+        {
+            foreach (var textbox in GetAllTextBoxe())
+            {
+                SetField(textbox, false);
+            }
+        }
+
+        private TextBox[] GetAllTextBoxe()
+        {
+            return new[]
+            {
+                edit_DeviceId,
+                edit_DeviceName,
+                edit_SerialNo,
+                edit_SoftwareVersion,
+                edit_HardwareVersion,
+                edit_FlashDate,
+       
+            };
+        }
+        private TextBox[] GetAllTextBoxes()
+        {
+            return new[]
+            {
+                edit_DeviceId,
+                edit_DeviceName,
+                edit_SerialNo,
+                edit_SoftwareVersion,
+                edit_HardwareVersion,
+                edit_FlashDate,
+                edit_CustomerName,
+                edit_DevicePartNo,
+                edit_TestId,
+                edit_SenserModel,
+                edit_CalibrationDate
+            };
+        }
+
+        #endregion
+
+        #region Load Device Info
+
+        public void DeviceInfo()
+        {
+            var config = USB_communication.signalConfiguration;
+            if (config == null)
+            {
+                return;
+            }
+            SetControlText(edit_DeviceId, config.DevID);
+            SetControlText(edit_DeviceName, config.DevName);
+            SetControlText(edit_SerialNo, config.SerialNo);
+            SetControlText(edit_SoftwareVersion, config.SwVer);
+            SetControlText(edit_HardwareVersion, config.HwVer);
+            SetControlText(edit_FlashDate, config.FlashDt.ToString());
+            SetControlText(edit_DevicePartNo, config.DevicePartNo);
+            SetControlText(edit_CustomerName, config.CustomerName);
+            SetControlText(edit_TestId, config.TestId);
+            SetControlText(edit_SenserModel, config.SensorModel);
+            SetControlText(edit_CalibrationDate, config.CalibrationDate);
+
+            SetComboBoxValue(combo_TestIdType, config.TestIdType);
+            SetControlChecked(chk_Calibration, config.Calibration);
+            SetControlChecked(chk_ReportToPendrive, config.ReportToPendrive);
+
+            ApplyFieldPermissions();
+        }
+
+        #endregion
+
+        #region Helpers
+
+        private void SetControlText(Control control, string? text)
+        {
+            if (control.InvokeRequired)
+            {
+                control.BeginInvoke(new Action(() => control.Text = text ?? ""));
+            }
+            else
+            {
+                control.Text = text ?? "";
+            }
+        }
+
+        private void SetComboBoxValue(ComboBox comboBox, string? value)
+        {
+            if (string.IsNullOrEmpty(value)) return;
+
+            int index = comboBox.FindStringExact(value);
+            if (index >= 0)
+            {
+                comboBox.SelectedIndex = index;
+            }
+        }
+
+        private void SetControlChecked(CheckBox checkbox, bool value)
+        {
+            if (checkbox.InvokeRequired)
+            {
+                checkbox.BeginInvoke(new Action(() => checkbox.Checked = value));
+            }
+            else
+            {
+                checkbox.Checked = value;
+            }
+        }
+
+        #endregion
+
+        #region Dropdown Setup
+
+        private void InitializeDropdowns()
+        {
+            combo_TestIdType.Items.Clear();
+            combo_TestIdType.Items.AddRange(new[] { "Manual", "Automatic" });
+            combo_TestIdType.DropDownStyle = ComboBoxStyle.DropDownList;
+        }
+
+        #endregion
+
+        #region TestId Logic
+
+        private void ApplyTestIdMode(string? testIdTypeValue)
+        {
+            var config = USB_communication.signalConfiguration;
+            if (config == null || string.IsNullOrEmpty(testIdTypeValue))
+            {
+                return;
+            }
+            bool isManual = testIdTypeValue == "Manual";
+            SetField(edit_TestId, !isManual);
+        }
+
+        private void ComboBox_SelectionChanged(object sender, EventArgs e)
+        {
+            if (USB_communication.signalConfiguration == null || sender is not ComboBox comboBox)
+            {
+                return;
+            }
+            string selectedValue = comboBox.SelectedItem?.ToString() ?? "";
+            USB_communication.signalConfiguration.TestIdType = selectedValue;
+
+            ApplyTestIdMode(selectedValue);
+        }
+
+        #endregion
+
+        #region CheckBox Events
+
+        private void ChkReportToPendrive_CheckedChanged(object sender, EventArgs e)
+        {
+            if (USB_communication.signalConfiguration == null) return;
+            USB_communication.signalConfiguration.ReportToPendrive = chk_ReportToPendrive.Checked;
+        }
+
+        private void CalibrationChkBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (USB_communication.signalConfiguration == null) return;
+            USB_communication.signalConfiguration.Calibration = chk_Calibration.Checked;
+        }
+
+        #endregion
+
+        #region TextBox Events
+
+        private void WireTextBoxEvents()
+        {
+            foreach (var textbox in GetAllTextBoxes())
+            {
+                textbox.TextChanged += TextBox_TextChanged;
+            }
+        }
+
+        private void TextBox_TextChanged(object? sender, EventArgs e)
+        {
+            if (USB_communication.signalConfiguration == null) return;
+            if (sender is not TextBox textBox) return;
+
+            var config = USB_communication.signalConfiguration;
+
+            if (textBox == edit_DeviceName)
+                config.DevName = textBox.Text;
+            else if (textBox == edit_DeviceId)
+                config.DevID = textBox.Text;
+            else if (textBox == edit_SerialNo)
+                config.SerialNo = textBox.Text;
+            else if (textBox == edit_SoftwareVersion)
+                config.SwVer = textBox.Text;
+            else if (textBox == edit_HardwareVersion)
+                config.HwVer = textBox.Text;
+            else if (textBox == edit_FlashDate && DateOnly.TryParse(textBox.Text, out DateOnly flashDate))
+                config.FlashDt = flashDate;
+            else if (textBox == edit_CustomerName)
+                config.CustomerName = textBox.Text;
+            else if (textBox == edit_DevicePartNo)
+                config.DevicePartNo = textBox.Text;
+            else if (textBox == edit_TestId)
+                config.TestId = textBox.Text;
+            else if (textBox == edit_SenserModel)
+                config.SensorModel = textBox.Text;
+            else if (textBox == edit_CalibrationDate)
+                config.CalibrationDate = textBox.Text;
+        }
+
+        #endregion
+    }
+}

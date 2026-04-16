@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_LastSelectedProfileId>G:\VAS1\VAS\USB_Common_Application\Device_Config_Tool\Properties\PublishProfiles\FolderProfile3.pubxml</_LastSelectedProfileId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="Config\ADC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\ApplicationConfig.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\ConfigTab.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Config\DeviceConfigControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\DeviceInfocontrol.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\ElapsedTime.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\ModConfig.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\NetworkConfig.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\LoggingConsole.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\logo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Config\ModbusConfig.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\SignalControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Config\Userlogs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Config\VasConfig.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Login\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Login\login.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="WaitForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+G:\Publish_USB_02-04-2026\Device_Config_Tool.pdb
+G:\Publish_USB_02-04-2026\Images\BackGround.png
+G:\Publish_USB_02-04-2026\Images\Elpis Logo high resolution.png
+G:\Publish_USB_02-04-2026\Images\hazard.png
+G:\Publish_USB_02-04-2026\Images\hs-mtracker.png
+G:\Publish_USB_02-04-2026\Images\Spinner-5.gif
+G:\Publish_USB_02-04-2026\Images\user icon.svg
+G:\Publish_USB_02-04-2026\Images\mt-01.png
+G:\Publish_USB_02-04-2026\Device_Config_Tool.dll.config
+G:\Publish_USB_02-04-2026\D3DCompiler_47_cor3.dll
+G:\Publish_USB_02-04-2026\PenImc_cor3.dll
+G:\Publish_USB_02-04-2026\PresentationNative_cor3.dll
+G:\Publish_USB_02-04-2026\vcruntime140_cor3.dll
+G:\Publish_USB_02-04-2026\wpfgfx_cor3.dll
+G:\Publish_USB_02-04-2026\Device_Config_Tool.exe
