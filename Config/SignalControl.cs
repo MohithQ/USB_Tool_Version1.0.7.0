@@ -95,6 +95,7 @@ namespace Device_Config_Tool.Config
                 SetComboBoxValue(edit_SignalCount, count.ToString());
 
                 UpdateSignalEditState(count);
+                ApplyDevicePermissions();
             }
             finally
             {
@@ -120,6 +121,27 @@ namespace Device_Config_Tool.Config
             }
 
             tableLayoutPanel1.ResumeLayout();
+        }
+
+        private void ApplyDevicePermissions()
+        {
+            var config = USB_communication.signalConfiguration;
+            if (config == null) return;
+
+            string deviceId = !string.IsNullOrWhiteSpace(config.DevID) ? config.DevID!.Trim().ToUpper()
+                : !string.IsNullOrWhiteSpace(config.DeviceID) ? config.DeviceID!.Trim().ToUpper() : string.Empty;
+
+            if (deviceId == "IRD001")
+            {
+                // Disable and make readonly all signal fields and disable count selector
+                SetEnabled(false, _signalFields);
+                edit_SignalCount.Enabled = false;
+            }
+            else
+            {
+                SetEnabled(true, _signalFields);
+                edit_SignalCount.Enabled = true;
+            }
         }
 
 
@@ -177,6 +199,24 @@ namespace Device_Config_Tool.Config
             foreach (var field in _signalFields)
             {
                 field.Text = "";
+            }
+        }
+
+        private void SetEnabled(bool enabled, params TextBox[] fields)
+        {
+            foreach (var field in fields)
+            {
+                field.Enabled = enabled;
+                if (!enabled)
+                {
+                    field.ReadOnly = true;
+                    field.BackColor = Color.LightGray;
+                }
+                else
+                {
+                    field.ReadOnly = false;
+                    field.BackColor = Color.White;
+                }
             }
         }
 

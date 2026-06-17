@@ -11,16 +11,21 @@
 
   <ItemGroup>
     <None Remove="Images\BackGround.png" />
+    <None Remove="Images\Eliteimage.png" />
     <None Remove="Images\Elpis Logo high resolution.png" />
     <None Remove="Images\hazard.png" />
     <None Remove="Images\hs-mtracker.png" />
     <None Remove="Images\Spinner-5.gif" />
     <None Remove="Images\user icon.svg" />
+    <None Remove="Images\vas_Image2.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="Images\BackGround.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Eliteimage.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Elpis Logo high resolution.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -35,6 +40,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\user icon.svg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\vas_Image2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

@@ -1,0 +1,15 @@
+G:\USB_Binary\Device_Config_Tool.pdb
+G:\USB_Binary\Images\BackGround.png
+G:\USB_Binary\Images\Elpis Logo high resolution.png
+G:\USB_Binary\Images\hazard.png
+G:\USB_Binary\Images\hs-mtracker.png
+G:\USB_Binary\Images\Spinner-5.gif
+G:\USB_Binary\Images\user icon.svg
+G:\USB_Binary\Images\mt-01.png
+G:\USB_Binary\Device_Config_Tool.dll.config
+G:\USB_Binary\D3DCompiler_47_cor3.dll
+G:\USB_Binary\PenImc_cor3.dll
+G:\USB_Binary\PresentationNative_cor3.dll
+G:\USB_Binary\vcruntime140_cor3.dll
+G:\USB_Binary\wpfgfx_cor3.dll
+G:\USB_Binary\Device_Config_Tool.exe

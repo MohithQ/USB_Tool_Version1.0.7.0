@@ -43,7 +43,7 @@ namespace Device_Config_Tool.Config
             Lbl_RS485_BaudRate = new Label();
             txt_RS485_BaudRate = new TextBox();
             Lbl_RS485_Parity = new Label();
-            txt_RS485_Parity = new TextBox();
+            cmb_RS485_Parity = new ComboBox();
             Lbl_RS485_DataBit = new Label();
             txt_RS485_DataBit = new TextBox();
             Lbl_RS485_StopBit = new Label();
@@ -83,7 +83,7 @@ namespace Device_Config_Tool.Config
             tableLayoutPanel1.Controls.Add(Lbl_RS485_BaudRate, 0, 6);
             tableLayoutPanel1.Controls.Add(txt_RS485_BaudRate, 1, 6);
             tableLayoutPanel1.Controls.Add(Lbl_RS485_Parity, 3, 6);
-            tableLayoutPanel1.Controls.Add(txt_RS485_Parity, 4, 6);
+            tableLayoutPanel1.Controls.Add(cmb_RS485_Parity, 4, 6);
             tableLayoutPanel1.Controls.Add(Lbl_RS485_DataBit, 0, 7);
             tableLayoutPanel1.Controls.Add(txt_RS485_DataBit, 1, 7);
             tableLayoutPanel1.Controls.Add(Lbl_RS485_StopBit, 3, 7);
@@ -344,15 +344,15 @@ namespace Device_Config_Tool.Config
             Lbl_RS485_Parity.Text = "Parity ";
             Lbl_RS485_Parity.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // txt_RS485_Parity
+            // cmb_RS485_Parity
             // 
-            txt_RS485_Parity.Dock = DockStyle.Fill;
-            txt_RS485_Parity.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txt_RS485_Parity.Location = new Point(675, 243);
-            txt_RS485_Parity.Name = "txt_RS485_Parity";
-            txt_RS485_Parity.Size = new Size(255, 23);
-            txt_RS485_Parity.TabIndex = 21;
-            txt_RS485_Parity.TextChanged += Text_TextChanged;
+            cmb_RS485_Parity.Dock = DockStyle.Fill;
+            cmb_RS485_Parity.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            cmb_RS485_Parity.Location = new Point(675, 243);
+            cmb_RS485_Parity.Name = "cmb_RS485_Parity";
+            cmb_RS485_Parity.Size = new Size(255, 23);
+            cmb_RS485_Parity.TabIndex = 21;
+            cmb_RS485_Parity.SelectedIndexChanged += ComboBox_SelectedChanged;
             // 
             // Lbl_RS485_DataBit
             // 
@@ -438,7 +438,7 @@ namespace Device_Config_Tool.Config
         private Label Lbl_RS485_BaudRate;
         private TextBox txt_RS485_BaudRate;
         private Label Lbl_RS485_Parity;
-        private TextBox txt_RS485_Parity;
+        private ComboBox cmb_RS485_Parity;
         private Label Lbl_RS485_DataBit;
         private TextBox txt_RS485_DataBit;
         private Label Lbl_RS485_StopBit;

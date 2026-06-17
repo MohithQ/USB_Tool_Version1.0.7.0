@@ -1090,4 +1090,4 @@ G:\VAS1\VAS\USB_Common_Application\Device_Config_Tool\obj\Release\net6.0-windows
 G:\VAS1\VAS\USB_Common_Application\Device_Config_Tool\obj\Release\net6.0-windows\win-x64\Device_Config_Tool.Config.ModConfig.resources
 G:\VAS1\VAS\USB_Common_Application\Device_Config_Tool\obj\Release\net6.0-windows\win-x64\Device_Config_Tool.Config.VasConfig.resources
 G:\VAS1\VAS\USB_Common_Application\Device_Config_Tool\obj\Release\net6.0-windows\win-x64\Device_Config_Tool.Config.SignalControl.resources
-G:\VAS1\VAS\USB_Common_Application\Device_Config_Tool\obj\Release\net6.0-windows\win-x64\Device_Config_Tool.Config.SignalListControl.resources
+G:\VAS1\VAS\USB_Common_Application\Device_Config_Tool\bin\Release\net6.0-windows\win-x64\Images\Eliteimage.png

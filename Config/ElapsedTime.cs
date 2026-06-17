@@ -115,20 +115,27 @@ namespace Device_Config_Tool.Config
             var config = USB_communication.signalConfiguration;
             if (config == null) return;
 
-            string deviceId = config.DevID ?? config.DeviceID ?? "";
+            string deviceId = !string.IsNullOrWhiteSpace(config.DevID) ? config.DevID!.Trim().ToUpper() : !string.IsNullOrWhiteSpace(config.DeviceID)
+                     ? config.DeviceID!.Trim().ToUpper()
+                     : string.Empty;
 
             if (deviceId == "IRD001")
             {
-                SetReadOnly(false, _allFields);
-                cmbProtocol.Enabled = true;
+                // Freeze all fields for IRD001 (disable + read-only)
+                SetReadOnly(true, _allFields);
+                SetEnabled(false, _allFields);
+                cmbProtocol.Enabled = false;
             }
             else if (deviceId == "ET3300")
             {
                 SetReadOnly(true, _allFields);
+                SetEnabled(false, _allFields);
                 cmbProtocol.Enabled = false;
             }
             else
             {
+                // Enable all fields and apply protocol-specific permissions
+                SetEnabled(true, _allFields);
                 cmbProtocol.Enabled = true;
                 ApplyProtocolPermissions();
             }
@@ -195,6 +202,24 @@ namespace Device_Config_Tool.Config
             {
                 field.ReadOnly = readOnly;
                 field.BackColor = readOnly ? readOnlyColor : editableColor;
+            }
+        }
+
+        private void SetEnabled(bool enabled, params TextBox[] fields)
+        {
+            foreach (var field in fields)
+            {
+                field.Enabled = enabled;
+                if (!enabled)
+                {
+                    field.ReadOnly = true;
+                    field.BackColor = Color.FromArgb(240, 240, 240);
+                }
+                else
+                {
+                    field.ReadOnly = false;
+                    field.BackColor = Color.White;
+                }
             }
         }
 

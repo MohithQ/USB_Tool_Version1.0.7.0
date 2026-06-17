@@ -8,12 +8,8 @@ namespace Device_Config_Tool.Config
     {
         private IContainer components = null;
 
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-                components.Dispose();
-            base.Dispose(disposing);
-        }
+        // Dispose is implemented in DeviceInfocontrol.cs to avoid duplicate members.
+
 
         #region Component Designer generated code
 

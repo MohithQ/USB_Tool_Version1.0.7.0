@@ -227,7 +227,7 @@
             btn_ModConfig.UseVisualStyleBackColor = true;
             btn_ModConfig.Visible = false;
             btn_ModConfig.Click += btn_ModConfig_Click;
-            // 
+            //
             // btn_ModConfig
             // 
             btn_SignalConfig.Dock = DockStyle.Top;
@@ -242,7 +242,7 @@
             btn_SignalConfig.UseVisualStyleBackColor = true;
             btn_SignalConfig.Visible = false;
             btn_SignalConfig.Click += btn_SignalConfig_Click;
-            // 
+            //
             // btn_Logging
             // 
             btn_Logging.Dock = DockStyle.Top;

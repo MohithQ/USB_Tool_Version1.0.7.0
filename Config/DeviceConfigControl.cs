@@ -24,7 +24,9 @@ namespace Device_Config_Tool
             {
                 return;
             }
-            string deviceId = config.DevID ?? config.DeviceID ?? "";
+            string deviceId = !string.IsNullOrWhiteSpace(config.DevID) ? config.DevID!.Trim().ToUpper() : !string.IsNullOrWhiteSpace(config.DeviceID)
+                             ? config.DeviceID!.Trim().ToUpper()
+                             : string.Empty;
 
             bool ipEditable = true;
             bool portEditable = true;
@@ -35,10 +37,11 @@ namespace Device_Config_Tool
             switch (deviceId)
             {
                 case "IRD001":
-                    ipEditable = true;
-                    portEditable = true;
-                    rtcEditable = true;
-                    gatewayEditable = true;
+                    ipEditable = false;
+                    portEditable = false;
+                    rtcEditable = false;
+                    gatewayEditable = false;
+                    postingTime = false;
                     break;
 
                 case "ELP_SEL_004":

@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Windows.Forms;
 using Device_Config_Tool.Service;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using ComboBox = System.Windows.Forms.ComboBox;
+using TextBox = System.Windows.Forms.TextBox;
 
 namespace Device_Config_Tool.Config
 {
@@ -42,7 +45,7 @@ namespace Device_Config_Tool.Config
             cmb_RS485_Enable.SelectedItem = config.RS485_Enable == "1" ? "Enable" : "Disable";
             cmb_RS485_Name.SelectedItem = config.RS485_Name;
             txt_RS485_BaudRate.Text = config.RS485_BaudRate;
-            txt_RS485_Parity.Text = config.RS485_Parity;
+            cmb_RS485_Parity.Text = config.RS485_Parity;
             txt_RS485_DataBit.Text = config.RS485_DataBit;
             txt_RS485_StopBit.Text = config.RS485_StopBit;
 
@@ -56,8 +59,10 @@ namespace Device_Config_Tool.Config
         private void ApplyPermissions()
         {
             var config = USB_communication.signalConfiguration;
-            if (config == null) return;
-
+            if (config == null)
+            {
+                return;
+            }
             bool isEditable = (config.DevID ?? config.DeviceID) == "ET3300";
             SetFieldsEditable(isEditable);
         }
@@ -67,6 +72,7 @@ namespace Device_Config_Tool.Config
             cmb_RS232_Enable.Enabled = editable;
             cmb_RS485_Enable.Enabled = editable;
             cmb_RS485_Name.Enabled = editable;
+            cmb_RS485_Parity.Enabled = editable;
 
             txt_RS232_Name.ReadOnly = !editable;
             txt_RS232_BaudRate.ReadOnly = !editable;
@@ -75,7 +81,6 @@ namespace Device_Config_Tool.Config
             txt_RS232_StopBit.ReadOnly = !editable;
 
             txt_RS485_BaudRate.ReadOnly = !editable;
-            txt_RS485_Parity.ReadOnly = !editable;
             txt_RS485_DataBit.ReadOnly = !editable;
             txt_RS485_StopBit.ReadOnly = !editable;
         }
@@ -89,10 +94,12 @@ namespace Device_Config_Tool.Config
             cmb_RS232_Enable.Items.AddRange(new[] { "Enable", "Disable" });
             cmb_RS485_Enable.Items.AddRange(new[] { "Enable", "Disable" });
             cmb_RS485_Name.Items.AddRange(new[] { "Milk Temp", "Battery Temp" });
+            cmb_RS485_Parity.Items.AddRange(new[] { "Even","Odd","None" });
 
             cmb_RS232_Enable.DropDownStyle = ComboBoxStyle.DropDownList;
             cmb_RS485_Enable.DropDownStyle = ComboBoxStyle.DropDownList;
             cmb_RS485_Name.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmb_RS485_Parity.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         #endregion
@@ -110,9 +117,7 @@ namespace Device_Config_Tool.Config
             txt_RS232_Parity.TextChanged += Text_TextChanged;
             txt_RS232_DataBit.TextChanged += Text_TextChanged;
             txt_RS232_StopBit.TextChanged += Text_TextChanged;
-
             txt_RS485_BaudRate.TextChanged += Text_TextChanged;
-            txt_RS485_Parity.TextChanged += Text_TextChanged;
             txt_RS485_DataBit.TextChanged += Text_TextChanged;
             txt_RS485_StopBit.TextChanged += Text_TextChanged;
         }
@@ -122,10 +127,11 @@ namespace Device_Config_Tool.Config
             if (_isLoading) return;
 
             var config = USB_communication.signalConfiguration;
-            if (config == null || sender is not ComboBox comboBox) return;
-
+            if (config == null || sender is not ComboBox comboBox)
+            {
+                return;
+            }
             string selectedValue = comboBox.SelectedItem?.ToString() ?? string.Empty;
-
             config.RS485_Name = selectedValue;
         }
 
@@ -144,6 +150,18 @@ namespace Device_Config_Tool.Config
             {
                 config.RS485_Enable = cmb_RS485_Enable.SelectedItem?.ToString() == "Enable" ? "1" : "0";
             }
+        }
+
+        private void ComboBox_SelectedChanged(object sender, EventArgs e)
+        {
+            if (_isLoading) return;
+
+            var config = USB_communication.signalConfiguration;
+            if (config == null || sender is not ComboBox comboBox) return;
+
+            string selectedValue = comboBox.SelectedItem?.ToString() ?? string.Empty;
+
+            config.RS485_Parity = selectedValue;
         }
 
         private void Text_TextChanged(object? sender, EventArgs e)
@@ -179,10 +197,6 @@ namespace Device_Config_Tool.Config
             else if (txt == txt_RS485_BaudRate)
             {
                 config.RS485_BaudRate = txt.Text;
-            }
-            else if (txt == txt_RS485_Parity)
-            {
-                config.RS485_Parity = txt.Text;
             }
             else if (txt == txt_RS485_DataBit)
             {

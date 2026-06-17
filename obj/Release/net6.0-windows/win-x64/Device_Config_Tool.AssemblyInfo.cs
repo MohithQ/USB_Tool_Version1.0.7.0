@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Device_Config_Tool")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+201b81dea6b80c397b65ac9c941d34eead694aca")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+27dd8b495eb2ad16d7c135df1644ad99cf846389")]
 [assembly: System.Reflection.AssemblyProductAttribute("Device_Config_Tool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Device_Config_Tool")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

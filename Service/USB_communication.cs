@@ -196,7 +196,6 @@ namespace Device_Config_Tool.Service
             }
         }
 
-
         private async Task<bool> SendCommand(string? command)
         {
             try
@@ -277,7 +276,6 @@ namespace Device_Config_Tool.Service
             return null;
         }
 
-
         private bool IsTargetDevice(ManagementObject device)
         {
             var hardwareIds = device.GetPropertyValue("HardwareID") as string[];
@@ -308,7 +306,6 @@ namespace Device_Config_Tool.Service
             }
             return false;
         }
-
 
         private Dictionary<string, string> signalData = new Dictionary<string, string>();
 

@@ -54,7 +54,7 @@ namespace Device_Config_Tool.Config
             }
         }
 
-        private void VasConfig_Load(object sender, EventArgs e)
+        public void VasConfig_Load(object sender, EventArgs e)
         {
             VasInfo();
         }
@@ -135,8 +135,10 @@ namespace Device_Config_Tool.Config
                 return;
             }
             var config = USB_communication.signalConfiguration;
-            if (config == null) return;
-
+            if (config == null)
+            {
+                return;
+            }
             string selectedProtocol = cmb_Protocol.SelectedItem?.ToString() ?? "";
 
             if (selectedProtocol == "TCP")
@@ -151,8 +153,10 @@ namespace Device_Config_Tool.Config
 
         private void SetControlText(Control control, string? text)
         {
-            if (control == null) return;
-
+            if (control == null)
+            {
+                return;
+            }
             if (control.InvokeRequired)
             {
                 control.BeginInvoke(new Action(() => control.Text = text ?? ""));
@@ -170,8 +174,10 @@ namespace Device_Config_Tool.Config
                 return;
             }
             var config = USB_communication.signalConfiguration;
-            if (config == null) return;
-
+            if (config == null)
+            {
+                return;
+            }
             else if (textBox == txt_DeviceName)
             {
                 config.DeviceName = textBox.Text;

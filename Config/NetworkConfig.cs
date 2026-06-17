@@ -1,4 +1,5 @@
 ﻿using Device_Config_Tool.Service;
+using System.Drawing;
 
 namespace Device_Config_Tool.Config
 {
@@ -137,6 +138,22 @@ namespace Device_Config_Tool.Config
             SetControlText(edit_FourGPost, config.FourGPost);
             SetControlText(edit_FourGMinStr, config.FourGMinStr);
             SetControlText(edit_SetOffSetValue, config.SetOffSetValue);
+
+            // Freeze all network fields for IRD001
+            string deviceId = !string.IsNullOrWhiteSpace(config.DevID) ? config.DevID!.Trim().ToUpper() : !string.IsNullOrWhiteSpace(config.DeviceID)
+                     ? config.DeviceID!.Trim().ToUpper()
+                     : string.Empty;
+
+            if (deviceId == "IRD001")
+            {
+                SetReadOnly(true, _allFields);
+                SetEnabled(false, _allFields);
+                cmbProtocol.Enabled = false;
+                edit_ElpisServer.Enabled = false;
+                edit_extServer.Enabled = false;
+                _isLoading = false;
+                return;
+            }
 
 
             string protocol = cmbProtocol.SelectedItem?.ToString() ?? "";
@@ -424,6 +441,24 @@ namespace Device_Config_Tool.Config
             {
                 field.ReadOnly = readOnly;
                 field.BackColor = readOnly ? readOnlyColor : editableColor;
+            }
+        }
+
+        private void SetEnabled(bool enabled, params TextBox[] fields)
+        {
+            foreach (var field in fields)
+            {
+                field.Enabled = enabled;
+                if (!enabled)
+                {
+                    field.ReadOnly = true;
+                    field.BackColor = Color.FromArgb(240, 240, 240);
+                }
+                else
+                {
+                    field.ReadOnly = false;
+                    field.BackColor = Color.White;
+                }
             }
         }
 

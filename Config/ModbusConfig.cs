@@ -1,6 +1,7 @@
 ﻿using Device_Config_Tool.Models;
 using Device_Config_Tool.Service;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Device_Config_Tool.Config
@@ -184,14 +185,17 @@ namespace Device_Config_Tool.Config
             var config = USB_communication.signalConfiguration;
             if (config == null) return;
 
-            string deviceId = config.DevID ?? config.DeviceID ?? "";
+            string deviceId = !string.IsNullOrWhiteSpace(config.DevID) ? config.DevID!.Trim().ToUpper() : !string.IsNullOrWhiteSpace(config.DeviceID)
+                     ? config.DeviceID!.Trim().ToUpper()
+                     : string.Empty;
 
             if (deviceId == "IRD001")
             {
-                SetControlsEnabled(true, _allFields);
-                cmb_Protocol.Enabled = true;
-                chk_Client.Enabled = true;
-                chk_Server.Enabled = true;
+                // Freeze all Modbus controls for IRD001
+                SetControlsEnabled(false, _allFields);
+                cmb_Protocol.Enabled = false;
+                chk_Client.Enabled = false;
+                chk_Server.Enabled = false;
             }
             else if (deviceId == "ET3300")
             {
@@ -325,9 +329,25 @@ namespace Device_Config_Tool.Config
 
         private void SetControlsEnabled(bool enabled, params Control[]? controls)
         {
+            if (controls == null) return;
             foreach (var control in controls)
             {
                 control.Enabled = enabled;
+
+                // If control is a TextBox, also set ReadOnly and background color to indicate frozen state
+                if (control is TextBox tb)
+                {
+                    if (!enabled)
+                    {
+                        tb.ReadOnly = true;
+                        tb.BackColor = Color.FromArgb(240, 240, 240);
+                    }
+                    else
+                    {
+                        tb.ReadOnly = false;
+                        tb.BackColor = Color.White;
+                    }
+                }
             }
         }
 

@@ -114,26 +114,27 @@ namespace Device_Config_Tool.Config
             tableLayoutPanel1.Controls.Add(edit_extServer, 4, 15);
             tableLayoutPanel1.Dock = DockStyle.Top;
             tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Margin = new Padding(4, 5, 4, 5);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.Padding = new Padding(10);
+            tableLayoutPanel1.Padding = new Padding(14, 17, 14, 17);
             tableLayoutPanel1.RowCount = 16;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
-            tableLayoutPanel1.Size = new Size(800, 596);
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
+            tableLayoutPanel1.Size = new Size(1143, 993);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // Lbl_GeneralHeader
@@ -143,10 +144,10 @@ namespace Device_Config_Tool.Config
             Lbl_GeneralHeader.Dock = DockStyle.Fill;
             Lbl_GeneralHeader.Font = new Font("Calibri", 11F, FontStyle.Bold, GraphicsUnit.Point);
             Lbl_GeneralHeader.ForeColor = Color.White;
-            Lbl_GeneralHeader.Location = new Point(10, 16);
-            Lbl_GeneralHeader.Margin = new Padding(0, 6, 0, 2);
+            Lbl_GeneralHeader.Location = new Point(14, 27);
+            Lbl_GeneralHeader.Margin = new Padding(0, 10, 0, 3);
             Lbl_GeneralHeader.Name = "Lbl_GeneralHeader";
-            Lbl_GeneralHeader.Size = new Size(780, 22);
+            Lbl_GeneralHeader.Size = new Size(1115, 37);
             Lbl_GeneralHeader.TabIndex = 0;
             Lbl_GeneralHeader.Text = "General";
             Lbl_GeneralHeader.TextAlign = ContentAlignment.MiddleLeft;
@@ -156,9 +157,10 @@ namespace Device_Config_Tool.Config
             Lbl_Protocol.Anchor = AnchorStyles.Right;
             Lbl_Protocol.AutoSize = true;
             Lbl_Protocol.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_Protocol.Location = new Point(26, 49);
+            Lbl_Protocol.Location = new Point(25, 84);
+            Lbl_Protocol.Margin = new Padding(4, 0, 4, 0);
             Lbl_Protocol.Name = "Lbl_Protocol";
-            Lbl_Protocol.Size = new Size(121, 18);
+            Lbl_Protocol.Size = new Size(185, 28);
             Lbl_Protocol.TabIndex = 10;
             Lbl_Protocol.Text = "Protocol Selection";
             // 
@@ -167,10 +169,10 @@ namespace Device_Config_Tool.Config
             cmbProtocol.Dock = DockStyle.Fill;
             cmbProtocol.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbProtocol.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            cmbProtocol.Location = new Point(153, 46);
-            cmbProtocol.Margin = new Padding(3, 6, 8, 6);
+            cmbProtocol.Location = new Point(218, 77);
+            cmbProtocol.Margin = new Padding(4, 10, 11, 10);
             cmbProtocol.Name = "cmbProtocol";
-            cmbProtocol.Size = new Size(191, 26);
+            cmbProtocol.Size = new Size(274, 36);
             cmbProtocol.TabIndex = 100;
             cmbProtocol.SelectedIndexChanged += CmbProtocol_SelectedIndexChanged;
             // 
@@ -181,10 +183,10 @@ namespace Device_Config_Tool.Config
             Lbl_TCPHeader.Dock = DockStyle.Fill;
             Lbl_TCPHeader.Font = new Font("Calibri", 11F, FontStyle.Bold, GraphicsUnit.Point);
             Lbl_TCPHeader.ForeColor = Color.White;
-            Lbl_TCPHeader.Location = new Point(10, 83);
-            Lbl_TCPHeader.Margin = new Padding(0, 6, 0, 2);
+            Lbl_TCPHeader.Location = new Point(14, 139);
+            Lbl_TCPHeader.Margin = new Padding(0, 10, 0, 3);
             Lbl_TCPHeader.Name = "Lbl_TCPHeader";
-            Lbl_TCPHeader.Size = new Size(780, 22);
+            Lbl_TCPHeader.Size = new Size(1115, 37);
             Lbl_TCPHeader.TabIndex = 1;
             Lbl_TCPHeader.Text = "TCP";
             Lbl_TCPHeader.TextAlign = ContentAlignment.MiddleLeft;
@@ -194,9 +196,10 @@ namespace Device_Config_Tool.Config
             Lbl_ServerIP.Anchor = AnchorStyles.Right;
             Lbl_ServerIP.AutoSize = true;
             Lbl_ServerIP.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_ServerIP.Location = new Point(84, 116);
+            Lbl_ServerIP.Location = new Point(113, 196);
+            Lbl_ServerIP.Margin = new Padding(4, 0, 4, 0);
             Lbl_ServerIP.Name = "Lbl_ServerIP";
-            Lbl_ServerIP.Size = new Size(63, 18);
+            Lbl_ServerIP.Size = new Size(97, 28);
             Lbl_ServerIP.TabIndex = 20;
             Lbl_ServerIP.Text = "Server IP";
             // 
@@ -204,11 +207,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_ServerIP.Dock = DockStyle.Fill;
             edit_ServerIP.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_ServerIP.Location = new Point(153, 113);
-            edit_ServerIP.Margin = new Padding(3, 6, 8, 6);
+            edit_ServerIP.Location = new Point(218, 189);
+            edit_ServerIP.Margin = new Padding(4, 10, 11, 10);
             edit_ServerIP.MaxLength = 50;
             edit_ServerIP.Name = "edit_ServerIP";
-            edit_ServerIP.Size = new Size(191, 26);
+            edit_ServerIP.Size = new Size(274, 35);
             edit_ServerIP.TabIndex = 110;
             edit_ServerIP.TextChanged += TextBox_TextChanged;
             // 
@@ -217,9 +220,10 @@ namespace Device_Config_Tool.Config
             Lbl_ServerPort.Anchor = AnchorStyles.Right;
             Lbl_ServerPort.AutoSize = true;
             Lbl_ServerPort.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_ServerPort.Location = new Point(458, 116);
+            Lbl_ServerPort.Location = new Point(646, 196);
+            Lbl_ServerPort.Margin = new Padding(4, 0, 4, 0);
             Lbl_ServerPort.Name = "Lbl_ServerPort";
-            Lbl_ServerPort.Size = new Size(77, 18);
+            Lbl_ServerPort.Size = new Size(119, 28);
             Lbl_ServerPort.TabIndex = 21;
             Lbl_ServerPort.Text = "Server Port";
             // 
@@ -227,11 +231,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_ServerPort.Dock = DockStyle.Fill;
             edit_ServerPort.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_ServerPort.Location = new Point(541, 113);
-            edit_ServerPort.Margin = new Padding(3, 6, 8, 6);
+            edit_ServerPort.Location = new Point(773, 189);
+            edit_ServerPort.Margin = new Padding(4, 10, 11, 10);
             edit_ServerPort.MaxLength = 10;
             edit_ServerPort.Name = "edit_ServerPort";
-            edit_ServerPort.Size = new Size(191, 26);
+            edit_ServerPort.Size = new Size(274, 35);
             edit_ServerPort.TabIndex = 111;
             edit_ServerPort.TextChanged += TextBox_TextChanged;
             // 
@@ -242,10 +246,10 @@ namespace Device_Config_Tool.Config
             Lbl_MQTTHeader.Dock = DockStyle.Fill;
             Lbl_MQTTHeader.Font = new Font("Calibri", 11F, FontStyle.Bold, GraphicsUnit.Point);
             Lbl_MQTTHeader.ForeColor = Color.White;
-            Lbl_MQTTHeader.Location = new Point(10, 150);
-            Lbl_MQTTHeader.Margin = new Padding(0, 6, 0, 2);
+            Lbl_MQTTHeader.Location = new Point(14, 251);
+            Lbl_MQTTHeader.Margin = new Padding(0, 10, 0, 3);
             Lbl_MQTTHeader.Name = "Lbl_MQTTHeader";
-            Lbl_MQTTHeader.Size = new Size(780, 22);
+            Lbl_MQTTHeader.Size = new Size(1115, 37);
             Lbl_MQTTHeader.TabIndex = 2;
             Lbl_MQTTHeader.Text = "MQTT";
             Lbl_MQTTHeader.TextAlign = ContentAlignment.MiddleLeft;
@@ -255,9 +259,10 @@ namespace Device_Config_Tool.Config
             Lbl_Username.Anchor = AnchorStyles.Right;
             Lbl_Username.AutoSize = true;
             Lbl_Username.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_Username.Location = new Point(75, 183);
+            Lbl_Username.Location = new Point(100, 308);
+            Lbl_Username.Margin = new Padding(4, 0, 4, 0);
             Lbl_Username.Name = "Lbl_Username";
-            Lbl_Username.Size = new Size(72, 18);
+            Lbl_Username.Size = new Size(110, 28);
             Lbl_Username.TabIndex = 30;
             Lbl_Username.Text = "Username";
             // 
@@ -265,11 +270,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_Username.Dock = DockStyle.Fill;
             edit_Username.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_Username.Location = new Point(153, 180);
-            edit_Username.Margin = new Padding(3, 6, 8, 6);
+            edit_Username.Location = new Point(218, 301);
+            edit_Username.Margin = new Padding(4, 10, 11, 10);
             edit_Username.MaxLength = 50;
             edit_Username.Name = "edit_Username";
-            edit_Username.Size = new Size(191, 26);
+            edit_Username.Size = new Size(274, 35);
             edit_Username.TabIndex = 120;
             edit_Username.TextChanged += TextBox_TextChanged;
             // 
@@ -278,9 +283,10 @@ namespace Device_Config_Tool.Config
             Lbl_Password.Anchor = AnchorStyles.Right;
             Lbl_Password.AutoSize = true;
             Lbl_Password.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_Password.Location = new Point(468, 183);
+            Lbl_Password.Location = new Point(663, 308);
+            Lbl_Password.Margin = new Padding(4, 0, 4, 0);
             Lbl_Password.Name = "Lbl_Password";
-            Lbl_Password.Size = new Size(67, 18);
+            Lbl_Password.Size = new Size(102, 28);
             Lbl_Password.TabIndex = 31;
             Lbl_Password.Text = "Password";
             // 
@@ -288,11 +294,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_Password.Dock = DockStyle.Fill;
             edit_Password.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_Password.Location = new Point(541, 180);
-            edit_Password.Margin = new Padding(3, 6, 8, 6);
+            edit_Password.Location = new Point(773, 301);
+            edit_Password.Margin = new Padding(4, 10, 11, 10);
             edit_Password.MaxLength = 50;
             edit_Password.Name = "edit_Password";
-            edit_Password.Size = new Size(191, 26);
+            edit_Password.Size = new Size(274, 35);
             edit_Password.TabIndex = 121;
             edit_Password.TextChanged += TextBox_TextChanged;
             // 
@@ -301,9 +307,10 @@ namespace Device_Config_Tool.Config
             Lbl_MQTTServerIP.Anchor = AnchorStyles.Right;
             Lbl_MQTTServerIP.AutoSize = true;
             Lbl_MQTTServerIP.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_MQTTServerIP.Location = new Point(48, 220);
+            Lbl_MQTTServerIP.Location = new Point(55, 370);
+            Lbl_MQTTServerIP.Margin = new Padding(4, 0, 4, 0);
             Lbl_MQTTServerIP.Name = "Lbl_MQTTServerIP";
-            Lbl_MQTTServerIP.Size = new Size(99, 18);
+            Lbl_MQTTServerIP.Size = new Size(155, 28);
             Lbl_MQTTServerIP.TabIndex = 32;
             Lbl_MQTTServerIP.Text = "Server IP / URL";
             // 
@@ -311,11 +318,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_MQTTServerIP.Dock = DockStyle.Fill;
             edit_MQTTServerIP.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_MQTTServerIP.Location = new Point(153, 217);
-            edit_MQTTServerIP.Margin = new Padding(3, 6, 8, 6);
+            edit_MQTTServerIP.Location = new Point(218, 363);
+            edit_MQTTServerIP.Margin = new Padding(4, 10, 11, 10);
             edit_MQTTServerIP.MaxLength = 100;
             edit_MQTTServerIP.Name = "edit_MQTTServerIP";
-            edit_MQTTServerIP.Size = new Size(191, 26);
+            edit_MQTTServerIP.Size = new Size(274, 35);
             edit_MQTTServerIP.TabIndex = 122;
             edit_MQTTServerIP.TextChanged += TextBox_TextChanged;
             // 
@@ -324,9 +331,10 @@ namespace Device_Config_Tool.Config
             Lbl_MQTTPort.Anchor = AnchorStyles.Right;
             Lbl_MQTTPort.AutoSize = true;
             Lbl_MQTTPort.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_MQTTPort.Location = new Point(501, 220);
+            Lbl_MQTTPort.Location = new Point(713, 370);
+            Lbl_MQTTPort.Margin = new Padding(4, 0, 4, 0);
             Lbl_MQTTPort.Name = "Lbl_MQTTPort";
-            Lbl_MQTTPort.Size = new Size(34, 18);
+            Lbl_MQTTPort.Size = new Size(52, 28);
             Lbl_MQTTPort.TabIndex = 33;
             Lbl_MQTTPort.Text = "Port";
             // 
@@ -334,11 +342,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_MQTTPort.Dock = DockStyle.Fill;
             edit_MQTTPort.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_MQTTPort.Location = new Point(541, 217);
-            edit_MQTTPort.Margin = new Padding(3, 6, 8, 6);
+            edit_MQTTPort.Location = new Point(773, 363);
+            edit_MQTTPort.Margin = new Padding(4, 10, 11, 10);
             edit_MQTTPort.MaxLength = 10;
             edit_MQTTPort.Name = "edit_MQTTPort";
-            edit_MQTTPort.Size = new Size(191, 26);
+            edit_MQTTPort.Size = new Size(274, 35);
             edit_MQTTPort.TabIndex = 123;
             edit_MQTTPort.TextChanged += TextBox_TextChanged;
             // 
@@ -347,9 +355,10 @@ namespace Device_Config_Tool.Config
             Lbl_TopicName.Anchor = AnchorStyles.Right;
             Lbl_TopicName.AutoSize = true;
             Lbl_TopicName.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_TopicName.Location = new Point(67, 257);
+            Lbl_TopicName.Location = new Point(87, 432);
+            Lbl_TopicName.Margin = new Padding(4, 0, 4, 0);
             Lbl_TopicName.Name = "Lbl_TopicName";
-            Lbl_TopicName.Size = new Size(80, 18);
+            Lbl_TopicName.Size = new Size(123, 28);
             Lbl_TopicName.TabIndex = 34;
             Lbl_TopicName.Text = "Topic Name";
             // 
@@ -357,11 +366,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_TopicName.Dock = DockStyle.Fill;
             edit_TopicName.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_TopicName.Location = new Point(153, 254);
-            edit_TopicName.Margin = new Padding(3, 6, 8, 6);
+            edit_TopicName.Location = new Point(218, 425);
+            edit_TopicName.Margin = new Padding(4, 10, 11, 10);
             edit_TopicName.MaxLength = 100;
             edit_TopicName.Name = "edit_TopicName";
-            edit_TopicName.Size = new Size(191, 26);
+            edit_TopicName.Size = new Size(274, 35);
             edit_TopicName.TabIndex = 124;
             edit_TopicName.TextChanged += TextBox_TextChanged;
             // 
@@ -372,10 +381,10 @@ namespace Device_Config_Tool.Config
             Lbl_WifiHeader.Dock = DockStyle.Fill;
             Lbl_WifiHeader.Font = new Font("Calibri", 11F, FontStyle.Bold, GraphicsUnit.Point);
             Lbl_WifiHeader.ForeColor = Color.White;
-            Lbl_WifiHeader.Location = new Point(10, 291);
-            Lbl_WifiHeader.Margin = new Padding(0, 6, 0, 2);
+            Lbl_WifiHeader.Location = new Point(14, 487);
+            Lbl_WifiHeader.Margin = new Padding(0, 10, 0, 3);
             Lbl_WifiHeader.Name = "Lbl_WifiHeader";
-            Lbl_WifiHeader.Size = new Size(780, 22);
+            Lbl_WifiHeader.Size = new Size(1115, 37);
             Lbl_WifiHeader.TabIndex = 3;
             Lbl_WifiHeader.Text = "WiFi";
             Lbl_WifiHeader.TextAlign = ContentAlignment.MiddleLeft;
@@ -385,9 +394,10 @@ namespace Device_Config_Tool.Config
             Lbl_WifiUsername.Anchor = AnchorStyles.Right;
             Lbl_WifiUsername.AutoSize = true;
             Lbl_WifiUsername.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_WifiUsername.Location = new Point(46, 324);
+            Lbl_WifiUsername.Location = new Point(55, 544);
+            Lbl_WifiUsername.Margin = new Padding(4, 0, 4, 0);
             Lbl_WifiUsername.Name = "Lbl_WifiUsername";
-            Lbl_WifiUsername.Size = new Size(101, 18);
+            Lbl_WifiUsername.Size = new Size(155, 28);
             Lbl_WifiUsername.TabIndex = 40;
             Lbl_WifiUsername.Text = "Wifi Username";
             // 
@@ -395,11 +405,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_WifiUsername.Dock = DockStyle.Fill;
             edit_WifiUsername.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_WifiUsername.Location = new Point(153, 321);
-            edit_WifiUsername.Margin = new Padding(3, 6, 8, 6);
+            edit_WifiUsername.Location = new Point(218, 537);
+            edit_WifiUsername.Margin = new Padding(4, 10, 11, 10);
             edit_WifiUsername.MaxLength = 100;
             edit_WifiUsername.Name = "edit_WifiUsername";
-            edit_WifiUsername.Size = new Size(191, 26);
+            edit_WifiUsername.Size = new Size(274, 35);
             edit_WifiUsername.TabIndex = 130;
             edit_WifiUsername.TextChanged += TextBox_TextChanged;
             // 
@@ -408,9 +418,10 @@ namespace Device_Config_Tool.Config
             Lbl_WifiPassword.Anchor = AnchorStyles.Right;
             Lbl_WifiPassword.AutoSize = true;
             Lbl_WifiPassword.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_WifiPassword.Location = new Point(439, 324);
+            Lbl_WifiPassword.Location = new Point(618, 544);
+            Lbl_WifiPassword.Margin = new Padding(4, 0, 4, 0);
             Lbl_WifiPassword.Name = "Lbl_WifiPassword";
-            Lbl_WifiPassword.Size = new Size(96, 18);
+            Lbl_WifiPassword.Size = new Size(147, 28);
             Lbl_WifiPassword.TabIndex = 41;
             Lbl_WifiPassword.Text = "Wifi Password";
             // 
@@ -418,11 +429,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_WifiPassword.Dock = DockStyle.Fill;
             edit_WifiPassword.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_WifiPassword.Location = new Point(541, 321);
-            edit_WifiPassword.Margin = new Padding(3, 6, 8, 6);
+            edit_WifiPassword.Location = new Point(773, 537);
+            edit_WifiPassword.Margin = new Padding(4, 10, 11, 10);
             edit_WifiPassword.MaxLength = 100;
             edit_WifiPassword.Name = "edit_WifiPassword";
-            edit_WifiPassword.Size = new Size(191, 26);
+            edit_WifiPassword.Size = new Size(274, 35);
             edit_WifiPassword.TabIndex = 131;
             edit_WifiPassword.TextChanged += TextBox_TextChanged;
             // 
@@ -433,10 +444,10 @@ namespace Device_Config_Tool.Config
             Lbl_SatcomHeader.Dock = DockStyle.Fill;
             Lbl_SatcomHeader.Font = new Font("Calibri", 11F, FontStyle.Bold, GraphicsUnit.Point);
             Lbl_SatcomHeader.ForeColor = Color.White;
-            Lbl_SatcomHeader.Location = new Point(10, 358);
-            Lbl_SatcomHeader.Margin = new Padding(0, 6, 0, 2);
+            Lbl_SatcomHeader.Location = new Point(14, 599);
+            Lbl_SatcomHeader.Margin = new Padding(0, 10, 0, 3);
             Lbl_SatcomHeader.Name = "Lbl_SatcomHeader";
-            Lbl_SatcomHeader.Size = new Size(780, 22);
+            Lbl_SatcomHeader.Size = new Size(1115, 37);
             Lbl_SatcomHeader.TabIndex = 4;
             Lbl_SatcomHeader.Text = "Satcom";
             Lbl_SatcomHeader.TextAlign = ContentAlignment.MiddleLeft;
@@ -446,9 +457,10 @@ namespace Device_Config_Tool.Config
             Lbl_SatcomPostTime.Anchor = AnchorStyles.Right;
             Lbl_SatcomPostTime.AutoSize = true;
             Lbl_SatcomPostTime.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_SatcomPostTime.Location = new Point(45, 391);
+            Lbl_SatcomPostTime.Location = new Point(53, 656);
+            Lbl_SatcomPostTime.Margin = new Padding(4, 0, 4, 0);
             Lbl_SatcomPostTime.Name = "Lbl_SatcomPostTime";
-            Lbl_SatcomPostTime.Size = new Size(102, 18);
+            Lbl_SatcomPostTime.Size = new Size(157, 28);
             Lbl_SatcomPostTime.TabIndex = 50;
             Lbl_SatcomPostTime.Text = "Satcom Posting";
             // 
@@ -456,11 +468,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_SatcomPostTime.Dock = DockStyle.Fill;
             edit_SatcomPostTime.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_SatcomPostTime.Location = new Point(153, 388);
-            edit_SatcomPostTime.Margin = new Padding(3, 6, 8, 6);
+            edit_SatcomPostTime.Location = new Point(218, 649);
+            edit_SatcomPostTime.Margin = new Padding(4, 10, 11, 10);
             edit_SatcomPostTime.MaxLength = 100;
             edit_SatcomPostTime.Name = "edit_SatcomPostTime";
-            edit_SatcomPostTime.Size = new Size(191, 26);
+            edit_SatcomPostTime.Size = new Size(274, 35);
             edit_SatcomPostTime.TabIndex = 140;
             edit_SatcomPostTime.TextChanged += TextBox_TextChanged;
             // 
@@ -469,9 +481,10 @@ namespace Device_Config_Tool.Config
             Lbl_SatcomMinSigStr.Anchor = AnchorStyles.Right;
             Lbl_SatcomMinSigStr.AutoSize = true;
             Lbl_SatcomMinSigStr.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_SatcomMinSigStr.Location = new Point(433, 391);
+            Lbl_SatcomMinSigStr.Location = new Point(606, 656);
+            Lbl_SatcomMinSigStr.Margin = new Padding(4, 0, 4, 0);
             Lbl_SatcomMinSigStr.Name = "Lbl_SatcomMinSigStr";
-            Lbl_SatcomMinSigStr.Size = new Size(102, 18);
+            Lbl_SatcomMinSigStr.Size = new Size(159, 28);
             Lbl_SatcomMinSigStr.TabIndex = 51;
             Lbl_SatcomMinSigStr.Text = "Satcom Min Sig";
             // 
@@ -479,11 +492,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_SatcomMinSigStr.Dock = DockStyle.Fill;
             edit_SatcomMinSigStr.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_SatcomMinSigStr.Location = new Point(541, 388);
-            edit_SatcomMinSigStr.Margin = new Padding(3, 6, 8, 6);
+            edit_SatcomMinSigStr.Location = new Point(773, 649);
+            edit_SatcomMinSigStr.Margin = new Padding(4, 10, 11, 10);
             edit_SatcomMinSigStr.MaxLength = 100;
             edit_SatcomMinSigStr.Name = "edit_SatcomMinSigStr";
-            edit_SatcomMinSigStr.Size = new Size(191, 26);
+            edit_SatcomMinSigStr.Size = new Size(274, 35);
             edit_SatcomMinSigStr.TabIndex = 141;
             edit_SatcomMinSigStr.TextChanged += TextBox_TextChanged;
             // 
@@ -492,9 +505,10 @@ namespace Device_Config_Tool.Config
             Lbl_FourGPost.Anchor = AnchorStyles.Right;
             Lbl_FourGPost.AutoSize = true;
             Lbl_FourGPost.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_FourGPost.Location = new Point(39, 428);
+            Lbl_FourGPost.Location = new Point(44, 718);
+            Lbl_FourGPost.Margin = new Padding(4, 0, 4, 0);
             Lbl_FourGPost.Name = "Lbl_FourGPost";
-            Lbl_FourGPost.Size = new Size(108, 18);
+            Lbl_FourGPost.Size = new Size(166, 28);
             Lbl_FourGPost.TabIndex = 52;
             Lbl_FourGPost.Text = "4G Posting Time";
             // 
@@ -502,11 +516,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_FourGPost.Dock = DockStyle.Fill;
             edit_FourGPost.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_FourGPost.Location = new Point(153, 425);
-            edit_FourGPost.Margin = new Padding(3, 6, 8, 6);
+            edit_FourGPost.Location = new Point(218, 711);
+            edit_FourGPost.Margin = new Padding(4, 10, 11, 10);
             edit_FourGPost.MaxLength = 100;
             edit_FourGPost.Name = "edit_FourGPost";
-            edit_FourGPost.Size = new Size(191, 26);
+            edit_FourGPost.Size = new Size(274, 35);
             edit_FourGPost.TabIndex = 150;
             edit_FourGPost.TextChanged += TextBox_TextChanged;
             // 
@@ -515,9 +529,10 @@ namespace Device_Config_Tool.Config
             Lbl_FourGMinStr.Anchor = AnchorStyles.Right;
             Lbl_FourGMinStr.AutoSize = true;
             Lbl_FourGMinStr.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_FourGMinStr.Location = new Point(461, 428);
+            Lbl_FourGMinStr.Location = new Point(650, 718);
+            Lbl_FourGMinStr.Margin = new Padding(4, 0, 4, 0);
             Lbl_FourGMinStr.Name = "Lbl_FourGMinStr";
-            Lbl_FourGMinStr.Size = new Size(74, 18);
+            Lbl_FourGMinStr.Size = new Size(115, 28);
             Lbl_FourGMinStr.TabIndex = 53;
             Lbl_FourGMinStr.Text = "4G Min Sig";
             // 
@@ -525,11 +540,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_FourGMinStr.Dock = DockStyle.Fill;
             edit_FourGMinStr.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_FourGMinStr.Location = new Point(541, 425);
-            edit_FourGMinStr.Margin = new Padding(3, 6, 8, 6);
+            edit_FourGMinStr.Location = new Point(773, 711);
+            edit_FourGMinStr.Margin = new Padding(4, 10, 11, 10);
             edit_FourGMinStr.MaxLength = 100;
             edit_FourGMinStr.Name = "edit_FourGMinStr";
-            edit_FourGMinStr.Size = new Size(191, 26);
+            edit_FourGMinStr.Size = new Size(274, 35);
             edit_FourGMinStr.TabIndex = 151;
             edit_FourGMinStr.TextChanged += TextBox_TextChanged;
             // 
@@ -538,9 +553,10 @@ namespace Device_Config_Tool.Config
             Lbl_SetOffSetValue.Anchor = AnchorStyles.Right;
             Lbl_SetOffSetValue.AutoSize = true;
             Lbl_SetOffSetValue.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_SetOffSetValue.Location = new Point(40, 465);
+            Lbl_SetOffSetValue.Location = new Point(44, 780);
+            Lbl_SetOffSetValue.Margin = new Padding(4, 0, 4, 0);
             Lbl_SetOffSetValue.Name = "Lbl_SetOffSetValue";
-            Lbl_SetOffSetValue.Size = new Size(107, 18);
+            Lbl_SetOffSetValue.Size = new Size(166, 28);
             Lbl_SetOffSetValue.TabIndex = 54;
             Lbl_SetOffSetValue.Text = "Set Offset Value";
             // 
@@ -548,11 +564,11 @@ namespace Device_Config_Tool.Config
             // 
             edit_SetOffSetValue.Dock = DockStyle.Fill;
             edit_SetOffSetValue.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_SetOffSetValue.Location = new Point(153, 462);
-            edit_SetOffSetValue.Margin = new Padding(3, 6, 8, 6);
+            edit_SetOffSetValue.Location = new Point(218, 773);
+            edit_SetOffSetValue.Margin = new Padding(4, 10, 11, 10);
             edit_SetOffSetValue.MaxLength = 100;
             edit_SetOffSetValue.Name = "edit_SetOffSetValue";
-            edit_SetOffSetValue.Size = new Size(191, 26);
+            edit_SetOffSetValue.Size = new Size(274, 35);
             edit_SetOffSetValue.TabIndex = 152;
             edit_SetOffSetValue.TextChanged += TextBox_TextChanged;
             // 
@@ -563,10 +579,10 @@ namespace Device_Config_Tool.Config
             Lbl_MiscHeader.Dock = DockStyle.Fill;
             Lbl_MiscHeader.Font = new Font("Calibri", 11F, FontStyle.Bold, GraphicsUnit.Point);
             Lbl_MiscHeader.ForeColor = Color.White;
-            Lbl_MiscHeader.Location = new Point(10, 499);
-            Lbl_MiscHeader.Margin = new Padding(0, 6, 0, 2);
+            Lbl_MiscHeader.Location = new Point(14, 835);
+            Lbl_MiscHeader.Margin = new Padding(0, 10, 0, 3);
             Lbl_MiscHeader.Name = "Lbl_MiscHeader";
-            Lbl_MiscHeader.Size = new Size(780, 22);
+            Lbl_MiscHeader.Size = new Size(1115, 37);
             Lbl_MiscHeader.TabIndex = 5;
             Lbl_MiscHeader.Text = "Client / Server";
             Lbl_MiscHeader.TextAlign = ContentAlignment.MiddleLeft;
@@ -576,9 +592,10 @@ namespace Device_Config_Tool.Config
             Lbl_ElpisServer.Anchor = AnchorStyles.Right;
             Lbl_ElpisServer.AutoSize = true;
             Lbl_ElpisServer.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_ElpisServer.Location = new Point(67, 545);
+            Lbl_ElpisServer.Location = new Point(87, 911);
+            Lbl_ElpisServer.Margin = new Padding(4, 0, 4, 0);
             Lbl_ElpisServer.Name = "Lbl_ElpisServer";
-            Lbl_ElpisServer.Size = new Size(80, 18);
+            Lbl_ElpisServer.Size = new Size(123, 28);
             Lbl_ElpisServer.TabIndex = 70;
             Lbl_ElpisServer.Text = "Elpis Server";
             // 
@@ -586,10 +603,10 @@ namespace Device_Config_Tool.Config
             // 
             edit_ElpisServer.Anchor = AnchorStyles.Left;
             edit_ElpisServer.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_ElpisServer.Location = new Point(153, 543);
-            edit_ElpisServer.Margin = new Padding(3, 8, 8, 6);
+            edit_ElpisServer.Location = new Point(218, 907);
+            edit_ElpisServer.Margin = new Padding(4, 13, 11, 10);
             edit_ElpisServer.Name = "edit_ElpisServer";
-            edit_ElpisServer.Size = new Size(104, 24);
+            edit_ElpisServer.Size = new Size(149, 40);
             edit_ElpisServer.TabIndex = 160;
             edit_ElpisServer.CheckedChanged += CheckBox_CheckedChanged;
             // 
@@ -598,9 +615,10 @@ namespace Device_Config_Tool.Config
             Lbl_extServer.Anchor = AnchorStyles.Right;
             Lbl_extServer.AutoSize = true;
             Lbl_extServer.Font = new Font("Calibri", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
-            Lbl_extServer.Location = new Point(465, 545);
+            Lbl_extServer.Location = new Point(656, 911);
+            Lbl_extServer.Margin = new Padding(4, 0, 4, 0);
             Lbl_extServer.Name = "Lbl_extServer";
-            Lbl_extServer.Size = new Size(70, 18);
+            Lbl_extServer.Size = new Size(109, 28);
             Lbl_extServer.TabIndex = 71;
             Lbl_extServer.Text = "Ext Server";
             // 
@@ -608,21 +626,22 @@ namespace Device_Config_Tool.Config
             // 
             edit_extServer.Anchor = AnchorStyles.Left;
             edit_extServer.Font = new Font("Calibri", 11.25F, FontStyle.Regular, GraphicsUnit.Point);
-            edit_extServer.Location = new Point(541, 543);
-            edit_extServer.Margin = new Padding(3, 8, 8, 6);
+            edit_extServer.Location = new Point(773, 907);
+            edit_extServer.Margin = new Padding(4, 13, 11, 10);
             edit_extServer.Name = "edit_extServer";
-            edit_extServer.Size = new Size(104, 24);
+            edit_extServer.Size = new Size(149, 40);
             edit_extServer.TabIndex = 161;
             edit_extServer.CheckedChanged += CheckBox_CheckedChanged;
             // 
             // NetworkConfigControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Linen;
             Controls.Add(tableLayoutPanel1);
+            Margin = new Padding(4, 5, 4, 5);
             Name = "NetworkConfigControl";
-            Size = new Size(800, 700);
+            Size = new Size(1143, 1167);
             Load += GSMConfigControl_Load;
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();

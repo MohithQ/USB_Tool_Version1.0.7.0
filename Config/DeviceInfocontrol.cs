@@ -1,4 +1,4 @@
-﻿using Device_Config_Tool.Login;
+﻿﻿using Device_Config_Tool.Login;
 using Device_Config_Tool.Models;
 using Device_Config_Tool.Service;
 
@@ -10,7 +10,29 @@ namespace Device_Config_Tool.Config
         {
             InitializeComponent();
             InitializeDropdowns();
-            WireTextBoxEvents();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                // Unsubscribe to prevent callbacks firing after control disposal.
+                try
+                {
+                    foreach (var textbox in GetAllTextBoxes())
+                    {
+                        textbox.TextChanged -= TextBox_TextChanged;
+                    }
+                }
+                catch
+                {
+                    // ignore - disposing may occur during partial initialization/teardown
+                }
+
+                // Note: combo/checkbox events are wired in Designer; no code-unsubscribe needed here.
+            }
+
+            base.Dispose(disposing);
         }
 
         private void DeviceInfocontrol_Load(object sender, EventArgs e)
@@ -25,6 +47,8 @@ namespace Device_Config_Tool.Config
 
         private void ApplyFieldPermissions()
         {
+            if (IsDisposed || Disposing) return;
+
             var config = USB_communication.signalConfiguration;
             if (config == null) return;
 
@@ -96,12 +120,16 @@ namespace Device_Config_Tool.Config
         {
             foreach (var textbox in GetAllTextBoxes())
             {
+                if (textbox == null || textbox.IsDisposed || textbox.Disposing) continue;
                 SetField(textbox, true);
             }
 
-            combo_TestIdType.Enabled = false;
-            chk_Calibration.Enabled = false;
-            chk_ReportToPendrive.Enabled = false;
+            if (combo_TestIdType != null && !combo_TestIdType.IsDisposed && !combo_TestIdType.Disposing)
+                combo_TestIdType.Enabled = false;
+            if (chk_Calibration != null && !chk_Calibration.IsDisposed && !chk_Calibration.Disposing)
+                chk_Calibration.Enabled = false;
+            if (chk_ReportToPendrive != null && !chk_ReportToPendrive.IsDisposed && !chk_ReportToPendrive.Disposing)
+                chk_ReportToPendrive.Enabled = false;
         }
 
 
@@ -109,6 +137,7 @@ namespace Device_Config_Tool.Config
         {
             foreach (var textbox in GetAllTextBoxe())
             {
+                if (textbox == null || textbox.IsDisposed || textbox.Disposing) continue;
                 SetField(textbox, false);
             }
         }
@@ -123,9 +152,10 @@ namespace Device_Config_Tool.Config
                 edit_SoftwareVersion,
                 edit_HardwareVersion,
                 edit_FlashDate,
-       
+
             };
         }
+
         private TextBox[] GetAllTextBoxes()
         {
             return new[]
@@ -150,6 +180,8 @@ namespace Device_Config_Tool.Config
 
         public void DeviceInfo()
         {
+            if (IsDisposed || Disposing) return;
+
             var config = USB_communication.signalConfiguration;
             if (config == null)
             {
@@ -180,9 +212,17 @@ namespace Device_Config_Tool.Config
 
         private void SetControlText(Control control, string? text)
         {
+            if (control == null) return;
+            if (control.IsDisposed || control.Disposing) return;
+            if (!control.IsHandleCreated) return;
+
             if (control.InvokeRequired)
             {
-                control.BeginInvoke(new Action(() => control.Text = text ?? ""));
+                control.BeginInvoke(new Action(() =>
+                {
+                    if (control.IsDisposed || control.Disposing) return;
+                    control.Text = text ?? "";
+                }));
             }
             else
             {
@@ -203,9 +243,17 @@ namespace Device_Config_Tool.Config
 
         private void SetControlChecked(CheckBox checkbox, bool value)
         {
+            if (checkbox == null) return;
+            if (checkbox.IsDisposed || checkbox.Disposing) return;
+            if (!checkbox.IsHandleCreated) return;
+
             if (checkbox.InvokeRequired)
             {
-                checkbox.BeginInvoke(new Action(() => checkbox.Checked = value));
+                checkbox.BeginInvoke(new Action(() =>
+                {
+                    if (checkbox.IsDisposed || checkbox.Disposing) return;
+                    checkbox.Checked = value;
+                }));
             }
             else
             {
@@ -271,13 +319,13 @@ namespace Device_Config_Tool.Config
 
         #region TextBox Events
 
-        private void WireTextBoxEvents()
-        {
-            foreach (var textbox in GetAllTextBoxes())
-            {
-                textbox.TextChanged += TextBox_TextChanged;
-            }
-        }
+        //private void WireTextBoxEvents()
+        //{
+        //    foreach (var textbox in GetAllTextBoxes())
+        //    {
+        //        textbox.TextChanged += TextBox_TextChanged;
+        //    }
+        //}
 
         private void TextBox_TextChanged(object? sender, EventArgs e)
         {
